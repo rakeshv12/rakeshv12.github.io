@@ -17,7 +17,7 @@ section{padding:64px 0;border-top:1px solid var(--line)}h2{font-size:clamp(29px,
 </style>
 </head>
 <body>
-<header class="top"><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#home">RAKESH<b>.</b>V</a><div class="links"><a href="#impact">Impact</a><a href="#expertise">Expertise</a><a href="#lab">AI Lab</a><a href="#connect">Connect</a></div></nav></header>
+<header class="top"><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#home">RAKESH<b>.</b>V</a><div class="links"><a href="#impact">Impact</a><a href="#expertise">Expertise</a><a href="#work">Work</a><a href="#lab">AI Lab</a><a href="#connect">Connect</a></div></nav></header>
 <main>
 <div class="hero" id="home"><div class="wrap hero-grid">
 <div><div class="eyebrow"><span class="dot"></span> Cloud · Platform · Automation</div>
@@ -51,6 +51,16 @@ section{padding:64px 0;border-top:1px solid var(--line)}h2{font-size:clamp(29px,
 <button class="choice" data-s="2" aria-pressed="false">Engineering knowledge</button>
 </div></div><div class="screen" aria-live="polite"><div class="label">Simulated workflow output</div><h3 id="result-title">Deployment summary</h3><p id="result-text">A concise brief assembled from sample release events.</p><ol id="result-list"><li>Build artifact is available.</li><li>Deployment has synchronized with the requested version.</li><li>Sample workload status is healthy.</li></ol></div></div>
 </div></section>
+<section id="work"><div class="wrap"><div class="label">Selected engineering work</div><h2>How I approach delivery.</h2><p class="sub">Anonymized examples of the work behind my platform experience.</p><div class="cards">
+<article class="card"><span class="icon">☸</span><h3>Kubernetes lifecycle</h3><p><b>Challenge</b> Keep workloads available through platform changes.</p><p><b>Contribution</b> Planned upgrades, maintained worker nodes and validated workload health.</p></article>
+<article class="card"><span class="icon">◇</span><h3>Infrastructure automation</h3><p><b>Challenge</b> Provision consistent cloud environments.</p><p><b>Contribution</b> Developed reusable Terraform modules for AWS infrastructure.</p></article>
+<article class="card"><span class="icon">↻</span><h3>GitOps delivery</h3><p><b>Challenge</b> Make application releases repeatable.</p><p><b>Contribution</b> Integrated build workflows and used Argo CD to synchronize deployments.</p></article>
+</div></div></section>
+<section id="profile"><div class="wrap"><div class="label">Profile explorer</div><h2>What would you like to know?</h2><div class="lab"><div class="choices">
+<button class="choice profile-choice" data-p="0" aria-pressed="true">What does Rakesh specialize in?</button>
+<button class="choice profile-choice" data-p="1" aria-pressed="false">What makes his background different?</button>
+<button class="choice profile-choice" data-p="2" aria-pressed="false">How does he use AI?</button>
+</div><div class="screen" aria-live="polite"><div class="label">Curated profile answer</div><p id="profile-answer">Cloud infrastructure, Kubernetes, AWS EKS, Terraform and GitOps delivery.</p></div></div></div></section>
 <section id="connect"><div class="wrap"><div class="contact"><div><div class="label">Connect</div><h2>Explore my engineering work.</h2><p>Connect through GitHub to explore my public repositories.</p></div><a class="btn primary" href="https://github.com/rakeshv12">Visit GitHub ↗</a></div></div></section>
 </main>
 <footer><div class="wrap">Rakesh V. · Cloud Infrastructure &amp; Platform Engineering</div></footer>
@@ -67,6 +77,11 @@ document.getElementById("result-title").textContent=example.title;
 document.getElementById("result-text").textContent=example.text;
 const list=document.getElementById("result-list");list.replaceChildren();
 example.items.forEach(item=>{const li=document.createElement("li");li.textContent=item;list.append(li)});
+}));
+const answers=["Cloud infrastructure, Kubernetes, AWS EKS, Terraform and GitOps delivery.","His experience spans enterprise middleware and cloud-native platforms, connecting application operations with infrastructure automation.","He has designed n8n workflows with Ollama and Qwen, including conversational memory and exploration of AI-assisted operations."];
+document.querySelectorAll(".profile-choice").forEach(b=>b.addEventListener("click",()=>{
+document.querySelectorAll(".profile-choice").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+document.getElementById("profile-answer").textContent=answers[Number(b.dataset.p)];
 }));
 </script>
 </body>
