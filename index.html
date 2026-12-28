@@ -2,274 +2,434 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Rakesh V. — Cloud Infrastructure, Kubernetes, OpenShift and DevOps Engineering Portfolio">
-  <title>Rakesh V. | Infrastructure & Platform Engineering</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e1b">
+<meta name="description" content="Rakesh V. | Kubernetes, OpenShift, Cloud Infrastructure and DevOps Engineering">
+<title>Rakesh V. | Platform & Infrastructure Engineer</title>
 
-  <style>
-    :root {
-      --bg: #0b1120;
-      --surface: #111b2e;
-      --border: #24334b;
-      --text: #e7edf7;
-      --muted: #9aaac1;
-      --accent: #79b8ff;
-      --green: #63d6a1;
-    }
+<style>
+:root {
+  --bg: #080e1b;
+  --surface: #101a2b;
+  --surface2: #15233a;
+  --border: #263750;
+  --text: #edf4ff;
+  --muted: #9babc2;
+  --blue: #63aaff;
+  --green: #55dfad;
+  --purple: #ae9aff;
+}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: Inter, -apple-system, BlinkMacSystemFont,
-                   "Segoe UI", sans-serif;
-      line-height: 1.7;
-    }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+}
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+a { text-decoration: none; color: inherit; }
 
-    .container {
-      width: min(1050px, 90%);
-      margin: auto;
-    }
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
 
-    header {
-      border-bottom: 1px solid var(--border);
-      padding: 22px 0;
-    }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,14,27,.94);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
 
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+nav {
+  height: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-    .brand {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: .5px;
-    }
+.logo {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
 
-    .nav-links {
-      display: flex;
-      gap: 25px;
-      color: var(--muted);
-      font-size: 13px;
-    }
+.logo span { color: var(--blue); }
 
-    .nav-links a:hover,
-    .text-link:hover {
-      color: var(--accent);
-    }
+.nav-links {
+  display: flex;
+  gap: 28px;
+  font-size: 13px;
+  color: var(--muted);
+}
 
-    .hero {
-      padding: 105px 0 85px;
-      max-width: 850px;
-    }
+.nav-links a:hover { color: var(--blue); }
 
-    .eyebrow {
-      color: var(--green);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 22px;
-    }
+.hero {
+  min-height: 590px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 45px;
+  padding: 75px 0;
+}
 
-    h1 {
-      font-size: clamp(42px, 7vw, 68px);
-      line-height: 1.1;
-      letter-spacing: -2.5px;
-      margin-bottom: 22px;
-    }
+.eyebrow {
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
 
-    .hero h2 {
-      color: var(--accent);
-      font-size: clamp(20px, 3vw, 27px);
-      font-weight: 500;
-      margin-bottom: 20px;
-    }
+.hero h1 {
+  font-size: clamp(48px, 7vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  margin-bottom: 20px;
+}
 
-    .intro {
-      color: var(--muted);
-      font-size: 17px;
-      max-width: 730px;
-    }
+.gradient {
+  background: linear-gradient(90deg,#68b6ff,#83e5ce);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 32px;
-    }
+.hero h2 {
+  color: #c4d8f5;
+  font-size: clamp(20px,3vw,27px);
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
 
-    .button {
-      display: inline-block;
-      padding: 11px 21px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      font-size: 14px;
-      font-weight: 600;
-      transition: .2s;
-    }
+.hero p {
+  color: var(--muted);
+  max-width: 600px;
+  font-size: 16px;
+}
 
-    .primary {
-      background: #dcecff;
-      color: #0b1120;
-      border-color: #dcecff;
-    }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 30px;
+}
 
-    .button:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-    }
+.btn {
+  display: inline-block;
+  padding: 12px 21px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
+}
 
-    section {
-      padding: 65px 0;
-      border-top: 1px solid var(--border);
-    }
+.btn-primary {
+  background: var(--blue);
+  color: #071323;
+  border-color: var(--blue);
+}
 
-    .section-label {
-      color: var(--accent);
-      text-transform: uppercase;
-      font-size: 12px;
-      letter-spacing: 2px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
+.btn:hover { transform: translateY(-3px); }
 
-    h3 {
-      font-size: 27px;
-      margin-bottom: 20px;
-      letter-spacing: -.5px;
-    }
+.hero-visual {
+  position: relative;
+  min-height: 370px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg,rgba(17,43,75,.35),rgba(9,19,36,.9)),
+    url("https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=85")
+    center/cover;
+}
 
-    .section-intro {
-      color: var(--muted);
-      max-width: 760px;
-      margin-bottom: 30px;
-    }
+.visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,transparent 25%,rgba(5,12,25,.95));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 27px;
+}
 
-    .expertise-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
+.visual-overlay h3 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
 
-    .expertise-card,
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 23px;
-      transition: .2s;
-    }
+.visual-overlay p {
+  font-size: 13px;
+  color: #c5d5e9;
+}
 
-    .expertise-card:hover,
-    .project-card:hover {
-      border-color: #527eae;
-      transform: translateY(-3px);
-    }
+.floating-tag {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  background: rgba(9,20,38,.9);
+  border: 1px solid #45658d;
+  padding: 8px 13px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #9bd1ff;
+}
 
-    .expertise-card h4,
-    .project-card h4 {
-      font-size: 17px;
-      margin-bottom: 8px;
-    }
+section {
+  padding: 82px 0;
+  border-top: 1px solid var(--border);
+}
 
-    .expertise-card p,
-    .project-card p {
-      color: var(--muted);
-      font-size: 14px;
-    }
+.section-label {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  margin-bottom: 12px;
+}
 
-    .project-card {
-      max-width: 760px;
-    }
+.section-title {
+  font-size: clamp(27px,4vw,36px);
+  letter-spacing: -.8px;
+  margin-bottom: 17px;
+}
 
-    .project-tag {
-      display: inline-block;
-      color: var(--green);
-      font-size: 11px;
-      letter-spacing: 1px;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-    }
+.section-desc {
+  max-width: 760px;
+  color: var(--muted);
+  margin-bottom: 35px;
+}
 
-    .stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 20px;
-    }
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
 
-    .stack span {
-      padding: 5px 10px;
-      background: #1d2b42;
-      border-radius: 4px;
-      color: #b9d6f7;
-      font-size: 12px;
-    }
+.about-image {
+  min-height: 280px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(0deg,rgba(8,14,27,.2),rgba(8,14,27,.2)),
+    url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85")
+    center/cover;
+}
 
-    .principles {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
+.about-text p {
+  color: var(--muted);
+  margin-bottom: 17px;
+}
 
-    .principle {
-      border-left: 2px solid var(--accent);
-      padding: 5px 0 5px 18px;
-    }
+.highlight {
+  color: var(--blue);
+  font-weight: 700;
+}
 
-    .principle h4 { margin-bottom: 5px; }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
+}
 
-    .principle p {
-      color: var(--muted);
-      font-size: 14px;
-    }
+.skill-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 24px;
+  transition: .25s;
+}
 
-    .contact {
-      padding: 65px 0 85px;
-    }
+.skill-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--blue);
+  background: var(--surface2);
+}
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 25px 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
+.skill-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 9px;
+  background: #1c3555;
+  display: grid;
+  place-items: center;
+  color: var(--blue);
+  font-size: 21px;
+  margin-bottom: 18px;
+}
 
-    footer .container {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
+.skill-card h3 {
+  font-size: 17px;
+  margin-bottom: 9px;
+}
 
-    @media (max-width: 700px) {
-      .nav-links { gap: 12px; font-size: 11px; }
-      .expertise-grid { grid-template-columns: repeat(2, 1fr); }
-      .principles { grid-template-columns: 1fr; }
-      .hero { padding: 75px 0 60px; }
-    }
+.skill-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
 
-    @media (max-width: 430px) {
-      .expertise-grid { grid-template-columns: 1fr; }
-      .nav-links { gap: 9px; }
-    }
-  </style>
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 28px;
+}
+
+.keyword {
+  border: 1px solid #31577b;
+  background: #13253c;
+  color: #9dccff;
+  padding: 7px 14px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.keyword.green {
+  border-color: #286c57;
+  color: #78e3bb;
+  background: #102b27;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 22px;
+}
+
+.project {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.project:hover { border-color: var(--blue); }
+
+.project img {
+  display: block;
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+}
+
+.project-content { padding: 23px; }
+
+.project-type {
+  font-size: 10px;
+  color: var(--green);
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.project h3 {
+  font-size: 20px;
+  margin: 10px 0;
+}
+
+.project p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.project-link:hover { color: var(--green); }
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 22px;
+}
+
+.principle {
+  padding: 24px;
+  background: var(--surface);
+  border-left: 3px solid var(--blue);
+  border-radius: 7px;
+}
+
+.principle h3 { font-size: 17px; margin-bottom: 8px; }
+
+.principle p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.contact-box {
+  padding: 48px;
+  background: linear-gradient(120deg,#132e4e,#102b30);
+  border: 1px solid #31577b;
+  border-radius: 14px;
+}
+
+.contact-box h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.contact-box p {
+  color: #b5c8dd;
+  max-width: 650px;
+}
+
+footer {
+  padding: 26px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer .container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media(max-width:800px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { min-height: 310px; }
+  .about-layout { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: repeat(2,1fr); }
+  .projects { grid-template-columns: 1fr; }
+}
+
+@media(max-width:520px) {
+  .nav-links { gap: 12px; font-size: 11px; }
+  .logo { font-size: 15px; }
+  .skills-grid,.principles { grid-template-columns: 1fr; }
+  .hero { padding: 60px 0; }
+  .hero h1 { letter-spacing: -2px; }
+  .contact-box { padding: 27px; }
+  section { padding: 60px 0; }
+}
+</style>
 </head>
 
 <body>
@@ -277,12 +437,12 @@
 <header>
   <div class="container">
     <nav>
-      <a href="#" class="brand">RAKESH V.</a>
+      <a class="logo" href="#">RAKESH<span>.</span>V</a>
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#expertise">Expertise</a>
         <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact">Connect</a>
       </div>
     </nav>
   </div>
@@ -290,223 +450,281 @@
 
 <main>
 
-  <div class="container">
-    <div class="hero">
-      <div class="eyebrow">Infrastructure & Platform Engineering</div>
+<div class="container">
+  <div class="hero">
 
-      <h1>Rakesh V.</h1>
+    <div>
+      <div class="eyebrow">Infrastructure / Cloud / Platform Engineering</div>
 
-      <h2>Building and operating reliable infrastructure.</h2>
+      <h1>Rakesh <span class="gradient">V.</span></h1>
 
-      <p class="intro">
+      <h2>Engineering scalable platforms.<br>
+      Automating infrastructure. Solving complex challenges.</h2>
+
+      <p>
         Cloud Infrastructure and DevOps Engineer focused on
-        Kubernetes, OpenShift, cloud-native platforms and
-        enterprise middleware. I work on infrastructure
-        automation, platform operations, deployment engineering
-        and solving complex infrastructure challenges.
+        Kubernetes, OpenShift, AWS EKS, Terraform and enterprise
+        middleware. Passionate about building reliable platforms,
+        infrastructure automation and production operations.
       </p>
 
       <div class="actions">
-        <a class="button primary"
-           href="https://github.com/rakeshv12">
-          Explore GitHub
+        <a class="btn btn-primary"
+           href="https://github.com/rakeshv12"
+           target="_blank" rel="noopener noreferrer">
+          Explore My GitHub →
         </a>
 
-        <a class="button"
-           href="#expertise">
-          Technical Expertise
+        <a class="btn" href="#projects">View Engineering Work</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="floating-tag">CLOUD-NATIVE ENGINEERING</div>
+      <div class="visual-overlay">
+        <h3>Build. Automate. Operate.</h3>
+        <p>Kubernetes · OpenShift · AWS · DevOps · Infrastructure as Code</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<section id="about">
+  <div class="container">
+    <div class="section-label">01 / ABOUT</div>
+    <h2 class="section-title">Engineering beyond infrastructure.</h2>
+
+    <div class="about-layout">
+      <div class="about-text">
+        <p>
+          I focus on designing, managing and improving enterprise
+          infrastructure and cloud-native platforms.
+        </p>
+
+        <p>
+          My technical interests include <span class="highlight">container orchestration</span>,
+          <span class="highlight">platform engineering</span>,
+          <span class="highlight">infrastructure automation</span>
+          and enterprise application middleware.
+        </p>
+
+        <p>
+          I enjoy solving production challenges, improving deployment
+          processes, exploring emerging technologies and turning
+          technical concepts into practical engineering solutions.
+        </p>
+
+        <p>
+          My approach is built around reliability, automation,
+          operational efficiency and continuous improvement.
+        </p>
+      </div>
+
+      <div class="about-image" role="img"
+           aria-label="Technology and computer infrastructure"></div>
+    </div>
+  </div>
+</section>
+
+<section id="expertise">
+  <div class="container">
+    <div class="section-label">02 / CORE EXPERTISE</div>
+    <h2 class="section-title">Technologies I work with.</h2>
+
+    <p class="section-desc">
+      Focused on enterprise infrastructure, cloud-native
+      technologies and automation.
+    </p>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-icon">☸</div>
+        <h3>Kubernetes</h3>
+        <p>Cluster administration, workload orchestration, networking, storage, RBAC and troubleshooting.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">◈</div>
+        <h3>Red Hat OpenShift</h3>
+        <p>Enterprise container platforms, operators, cluster lifecycle and platform administration.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">☁</div>
+        <h3>AWS & EKS</h3>
+        <p>Cloud infrastructure, managed Kubernetes, networking and cloud-native architecture.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">⌘</div>
+        <h3>Terraform</h3>
+        <p>Infrastructure as Code, reusable modules, provisioning and environment management.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">⚙</div>
+        <h3>DevOps & Automation</h3>
+        <p>Jenkins, CI/CD, Docker, Ansible, Helm and deployment automation.</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">▣</div>
+        <h3>IBM WebSphere</h3>
+        <p>Application server administration, installation, upgrades, patching and middleware operations.</p>
+      </div>
+
+    </div>
+
+    <div class="keywords">
+      <span class="keyword">KUBERNETES</span>
+      <span class="keyword">OPENSHIFT</span>
+      <span class="keyword">AWS EKS</span>
+      <span class="keyword green">TERRAFORM</span>
+      <span class="keyword green">DEVOPS</span>
+      <span class="keyword">JENKINS</span>
+      <span class="keyword">DOCKER</span>
+      <span class="keyword">HELM</span>
+      <span class="keyword">ANSIBLE</span>
+      <span class="keyword green">INFRASTRUCTURE AS CODE</span>
+      <span class="keyword">CI/CD</span>
+      <span class="keyword">PLATFORM ENGINEERING</span>
+      <span class="keyword">CLOUD NATIVE</span>
+      <span class="keyword">IBM WEBSPHERE</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-label">03 / ENGINEERING WORK</div>
+    <h2 class="section-title">Ideas into implementation.</h2>
+
+    <p class="section-desc">
+      Practical engineering initiatives focused on cloud infrastructure,
+      Kubernetes, automation and modern application platforms.
+    </p>
+
+    <div class="projects">
+
+      <article class="project">
+        <img
+          src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85"
+          alt="Cloud computing and network infrastructure"
+          loading="lazy">
+
+        <div class="project-content">
+          <div class="project-type">Cloud Native / Platform Engineering</div>
+          <h3>OTT Platform Engineering</h3>
+          <p>
+            An end-to-end OTT platform initiative exploring AWS
+            infrastructure, Kubernetes deployments, Terraform,
+            containerization and automated delivery pipelines.
+          </p>
+
+          <div class="keywords">
+            <span class="keyword">AWS</span>
+            <span class="keyword">EKS</span>
+            <span class="keyword">Terraform</span>
+            <span class="keyword">Docker</span>
+            <span class="keyword">Helm</span>
+          </div>
+
+          <a class="project-link"
+             href="https://github.com/rakeshv12/ott-platform"
+             target="_blank" rel="noopener noreferrer">
+            Explore Repository →
+          </a>
+        </div>
+      </article>
+
+      <article class="project">
+        <img
+          src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1000&q=85"
+          alt="Software engineering and automation"
+          loading="lazy">
+
+        <div class="project-content">
+          <div class="project-type">Automation / AI Engineering</div>
+          <h3>AI-Assisted Infrastructure</h3>
+          <p>
+            Exploring AI agents, workflow automation and intelligent
+            infrastructure operations, including Kubernetes
+            troubleshooting and operational assistance.
+          </p>
+
+          <div class="keywords">
+            <span class="keyword">AI Agents</span>
+            <span class="keyword">n8n</span>
+            <span class="keyword">Docker</span>
+            <span class="keyword">Ollama</span>
+          </div>
+
+          <a class="project-link"
+             href="https://github.com/rakeshv12"
+             target="_blank" rel="noopener noreferrer">
+            Explore GitHub →
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-label">04 / ENGINEERING PRINCIPLES</div>
+    <h2 class="section-title">How I approach engineering.</h2>
+
+    <div class="principles">
+
+      <div class="principle">
+        <h3>Reliability First</h3>
+        <p>Build and operate infrastructure with availability, stability and maintainability in mind.</p>
+      </div>
+
+      <div class="principle">
+        <h3>Automation by Design</h3>
+        <p>Replace repetitive manual processes with consistent and reusable automation.</p>
+      </div>
+
+      <div class="principle">
+        <h3>Root Cause Analysis</h3>
+        <p>Understand infrastructure failures through systematic investigation and troubleshooting.</p>
+      </div>
+
+      <div class="principle">
+        <h3>Continuous Improvement</h3>
+        <p>Experiment, learn and apply emerging technologies to practical engineering problems.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <div class="section-label">05 / CONNECT</div>
+      <h2>Let's build something meaningful.</h2>
+      <p>
+        Interested in cloud infrastructure, Kubernetes, OpenShift,
+        DevOps, platform engineering and automation?
+        Explore my technical work and repositories.
+      </p>
+
+      <div class="actions">
+        <a class="btn btn-primary"
+           href="https://github.com/rakeshv12"
+           target="_blank" rel="noopener noreferrer">
+          Visit My GitHub →
         </a>
       </div>
     </div>
   </div>
-
-  <section id="about">
-    <div class="container">
-      <div class="section-label">01 / About</div>
-      <h3>Engineering reliable platforms.</h3>
-
-      <p class="section-intro">
-        My engineering interests span container orchestration,
-        cloud infrastructure, automation and enterprise application
-        platforms. I focus on making infrastructure repeatable,
-        deployments consistent and platforms easier to operate,
-        troubleshoot and maintain.
-      </p>
-
-      <p class="section-intro">
-        Beyond day-to-day operations, I enjoy exploring platform
-        architecture, infrastructure automation, Kubernetes
-        ecosystem technologies and practical applications of
-        AI-assisted engineering.
-      </p>
-    </div>
-  </section>
-
-  <section id="expertise">
-    <div class="container">
-      <div class="section-label">02 / Technical Expertise</div>
-      <h3>Technologies & Engineering Domains</h3>
-
-      <p class="section-intro">
-        Core areas of technical focus.
-      </p>
-
-      <div class="expertise-grid">
-
-        <div class="expertise-card">
-          <h4>Kubernetes</h4>
-          <p>
-            Cluster administration, workload management,
-            networking, storage, RBAC and troubleshooting.
-          </p>
-        </div>
-
-        <div class="expertise-card">
-          <h4>Red Hat OpenShift</h4>
-          <p>
-            Enterprise container platforms, operators,
-            cluster operations and platform management.
-          </p>
-        </div>
-
-        <div class="expertise-card">
-          <h4>AWS & EKS</h4>
-          <p>
-            Cloud infrastructure, managed Kubernetes,
-            networking and cloud-native architecture.
-          </p>
-        </div>
-
-        <div class="expertise-card">
-          <h4>Terraform</h4>
-          <p>
-            Infrastructure as Code, reusable modules,
-            environment management and provisioning.
-          </p>
-        </div>
-
-        <div class="expertise-card">
-          <h4>DevOps & Automation</h4>
-          <p>
-            Jenkins, CI/CD pipelines, Docker, Ansible,
-            Helm and deployment automation.
-          </p>
-        </div>
-
-        <div class="expertise-card">
-          <h4>IBM WebSphere</h4>
-          <p>
-            Application server administration, installations,
-            upgrades, patching, deployments and middleware.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="container">
-      <div class="section-label">03 / Selected Engineering Work</div>
-      <h3>Things I build and explore.</h3>
-
-      <div class="project-card">
-        <span class="project-tag">Cloud Native / Platform Engineering</span>
-
-        <h4>OTT Platform Engineering</h4>
-
-        <p>
-          An end-to-end OTT platform engineering initiative
-          exploring cloud infrastructure, Kubernetes-based
-          application deployment, Infrastructure as Code and
-          automated delivery pipelines.
-        </p>
-
-        <div class="stack">
-          <span>AWS</span>
-          <span>EKS</span>
-          <span>Terraform</span>
-          <span>Docker</span>
-          <span>Helm</span>
-          <span>Jenkins</span>
-        </div>
-
-        <div class="actions">
-          <a class="text-link"
-             href="https://github.com/rakeshv12/ott-platform"
-             target="_blank"
-             rel="noopener noreferrer">
-            Explore repository →
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="container">
-      <div class="section-label">04 / Engineering Approach</div>
-      <h3>How I approach engineering.</h3>
-
-      <div class="principles">
-
-        <div class="principle">
-          <h4>Reliability First</h4>
-          <p>
-            Design and operate infrastructure with
-            stability, availability and maintainability in mind.
-          </p>
-        </div>
-
-        <div class="principle">
-          <h4>Automation by Design</h4>
-          <p>
-            Reduce repetitive manual work through
-            Infrastructure as Code and automation.
-          </p>
-        </div>
-
-        <div class="principle">
-          <h4>Understand the Root Cause</h4>
-          <p>
-            Approach infrastructure problems through
-            systematic troubleshooting and analysis.
-          </p>
-        </div>
-
-        <div class="principle">
-          <h4>Continuous Engineering</h4>
-          <p>
-            Explore emerging technologies and turn
-            technical learning into practical implementations.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="container">
-      <div class="section-label">05 / Connect</div>
-      <h3>Let's connect and exchange ideas.</h3>
-
-      <p class="section-intro">
-        Interested in Kubernetes, OpenShift, DevOps,
-        cloud infrastructure and platform engineering?
-        Explore my repositories and engineering work.
-      </p>
-
-      <div class="actions">
-        <a class="button primary"
-           href="https://github.com/rakeshv12"
-           target="_blank"
-           rel="noopener noreferrer">
-          GitHub Profile
-        </a>
-      </div>
-    </div>
-  </section>
+</section>
 
 </main>
 
